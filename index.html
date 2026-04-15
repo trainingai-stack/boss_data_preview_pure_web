@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>电商管理驾驶舱</title>
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header class="header">
+            <div class="header-left">
+                <h1 class="title">数据驾驶舱</h1>
+                <span class="subtitle">实时经营概览</span>
+            </div>
+            <div class="header-right">
+                <div class="time-selector">
+                    <select id="timeRange">
+                        <option value="today">今日</option>
+                        <option value="yesterday">昨日</option>
+                        <option value="week">近7天</option>
+                        <option value="month" selected>近30天</option>
+                    </select>
+                </div>
+                <i class="ri-refresh-line refresh-icon" id="refreshBtn"></i>
+            </div>
+        </header>
+
+        <div class="tabs">
+            <div class="tab-item active" data-tab="overview">经营概览</div>
+            <div class="tab-item" data-tab="traffic">流量转化</div>
+            <div class="tab-item" data-tab="marketing">营销效果</div>
+            <div class="tab-item" data-tab="user">用户分析</div>
+        </div>
+
+        <div class="content-area">
+            <div class="tab-content active" id="overview">
+                <div class="kpi-grid">
+                    <div class="kpi-card primary">
+                        <div class="kpi-icon">
+                            <i class="ri-money-dollar-circle-line"></i>
+                        </div>
+                        <div class="kpi-info">
+                            <div class="kpi-label">总成交额 GMV</div>
+                            <div class="kpi-value" id="gmv">¥12,856.9万</div>
+                            <div class="kpi-trend up">
+                                <i class="ri-arrow-up-line"></i> 18.5%
+                            </div>
+                        </div>
+                    </div>
+                    <div class="kpi-card success">
+                        <div class="kpi-icon">
+                            <i class="ri-shopping-cart-2-line"></i>
+                        </div>
+                        <div class="kpi-info">
+                            <div class="kpi-label">有效订单</div>
+                            <div class="kpi-value" id="orders">86.4万</div>
+                            <div class="kpi-trend up">
+                                <i class="ri-arrow-up-line"></i> 12.3%
+                            </div>
+                        </div>
+                    </div>
+                    <div class="kpi-card warning">
+                        <div class="kpi-icon">
+                            <i class="ri-user-heart-line"></i>
+                        </div>
+                        <div class="kpi-info">
+                            <div class="kpi-label">活跃用户</div>
+                            <div class="kpi-value" id="users">328.5万</div>
+                            <div class="kpi-trend up">
+                                <i class="ri-arrow-up-line"></i> 25.7%
+                            </div>
+                        </div>
+                    </div>
+                    <div class="kpi-card info">
+                        <div class="kpi-icon">
+                            <i class="ri-price-tag-3-line"></i>
+                        </div>
+                        <div class="kpi-info">
+                            <div class="kpi-label">客单价</div>
+                            <div class="kpi-value" id="atv">¥148.8</div>
+                            <div class="kpi-trend up">
+                                <i class="ri-arrow-up-line"></i> 5.2%
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chart-section">
+                    <div class="section-header">
+                        <h3>GMV趋势分析</h3>
+                        <span class="section-sub">日度趋势</span>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="gmvTrendChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-section">
+                    <div class="section-header">
+                        <h3>类目销售分布</h3>
+                        <span class="section-sub">TOP8类目</span>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="categoryChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="data-table-section">
+                    <div class="section-header">
+                        <h3>实时交易快报</h3>
+                        <span class="more-link">查看全部</span>
+                    </div>
+                    <div class="mini-table">
+                        <div class="table-row header">
+                            <span>商品</span>
+                            <span>销量</span>
+                            <span>销售额</span>
+                        </div>
+                        <div class="table-row">
+                            <span class="text-ellipsis">iPhone 15 Pro Max 256G</span>
+                            <span>1,286</span>
+                            <span class="highlight">¥1,376万</span>
+                        </div>
+                        <div class="table-row">
+                            <span class="text-ellipsis">华为Mate60 Pro 512G</span>
+                            <span>956</span>
+                            <span class="highlight">¥698万</span>
+                        </div>
+                        <div class="table-row">
+                            <span class="text-ellipsis">戴森V15吸尘器</span>
+                            <span>2,158</span>
+                            <span class="highlight">¥1,165万</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content" id="traffic">
+                <div class="kpi-grid">
+                    <div class="kpi-card purple">
+                        <div class="kpi-icon">
+                            <i class="ri-eye-line"></i>
+                        </div>
+                        <div class="kpi-info">
+                            <div class="kpi-label">页面浏览量 PV</div>
+                            <div class="kpi-value">8,956万</div>
+                            <div class="kpi-trend up">
+                                <i class="ri-arrow-up-line"></i> 22.1%
+                            </div>
+                        </div>
+                    </div>
+                    <div class="kpi-card blue">
+                        <div class="kpi-icon">
+                            <i class="ri-user-follow-line"></i>
+                        </div>
+                        <div class="kpi-info">
+                            <div class="kpi-label">独立访客 UV</div>
+                            <div class="kpi-value">1,128万</div>
+                            <div class="kpi-trend up">
+                                <i class="ri-arrow-up-line"></i> 15.8%
+                            </div>
+                        </div>
+                    </div>
+                    <div class="kpi-card pink">
+                        <div class="kpi-icon">
+                            <i class="ri-percent-line"></i>
+                        </div>
+                        <div class="kpi-info">
+                            <div class="kpi-label">整体转化率</div>
+                            <div class="kpi-value">7.65%</div>
+                            <div class="kpi-trend up">
+                                <i class="ri-arrow-up-line"></i> 0.8pp
+                            </div>
+                        </div>
+                    </div>
+                    <div class="kpi-card cyan">
+                        <div class="kpi-icon">
+                            <i class="ri-time-line"></i>
+                        </div>
+                        <div class="kpi-info">
+                            <div class="kpi-label">人均停留</div>
+                            <div class="kpi-value">6分28秒</div>
+                            <div class="kpi-trend up">
+                                <i class="ri-arrow-up-line"></i> 15.3%
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chart-section">
+                    <div class="section-header">
+                        <h3>漏斗转化分析</h3>
+                        <span class="section-sub">全链路转化</span>
+                    </div>
+                    <div class="funnel-container">
+                        <div class="funnel-item">
+                            <div class="funnel-label">访问首页</div>
+                            <div class="funnel-bar" style="width: 100%">
+                                <span>1128万</span>
+                            </div>
+                            <div class="funnel-rate">100%</div>
+                        </div>
+                        <div class="funnel-item">
+                            <div class="funnel-label">浏览商品</div>
+                            <div class="funnel-bar" style="width: 75%">
+                                <span>846万</span>
+                            </div>
+                            <div class="funnel-rate">75%</div>
+                        </div>
+                        <div class="funnel-item">
+                            <div class="funnel-label">加入购物车</div>
+                            <div class="funnel-bar" style="width: 45%">
+                                <span>508万</span>
+                            </div>
+                            <div class="funnel-rate">45%</div>
+                        </div>
+                        <div class="funnel-item">
+                            <div class="funnel-label">提交订单</div>
+                            <div class="funnel-bar" style="width: 12%">
+                                <span>135万</span>
+                            </div>
+                            <div class="funnel-rate">12%</div>
+                        </div>
+                        <div class="funnel-item">
+                            <div class="funnel-label">完成支付</div>
+                            <div class="funnel-bar" style="width: 7.65%">
+                                <span>86万</span>
+                            </div>
+                            <div class="funnel-rate">7.65%</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chart-section">
+                    <div class="section-header">
+                        <h3>流量来源渠道</h3>
+                        <span class="section-sub">占比分布</span>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="trafficSourceChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="data-table-section">
+                    <div class="section-header">
+                        <h3>渠道效果排行</h3>
+                        <span class="more-link">查看全部</span>
+                    </div>
+                    <div class="ranking-list">
+                        <div class="ranking-item">
+                            <div class="rank-num gold">1</div>
+                            <div class="rank-content">
+                                <div class="rank-title">抖音信息流</div>
+                                <div class="rank-meta">UV: 256万 | 转化: 9.8%</div>
+                            </div>
+                            <div class="rank-value">¥2.35/获客</div>
+                        </div>
+                        <div class="ranking-item">
+                            <div class="rank-num silver">2</div>
+                            <div class="rank-content">
+                                <div class="rank-title">微信朋友圈</div>
+                                <div class="rank-meta">UV: 189万 | 转化: 8.5%</div>
+                            </div>
+                            <div class="rank-value">¥1.98/获客</div>
+                        </div>
+                        <div class="ranking-item">
+                            <div class="rank-num bronze">3</div>
+                            <div class="rank-content">
+                                <div class="rank-title">小红书种草</div>
+                                <div class="rank-meta">UV: 156万 | 转化: 11.2%</div>
+                            </div>
+                            <div class="rank-value">¥2.15/获客</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content" id="marketing">
+                <div class="kpi-grid">
+                    <div class="kpi-card orange">
+                        <div class="kpi-icon">
+                            <i class="ri-coupon-3-line"></i>
+                        </div>
+                        <div class="kpi-info">
+                            <div class="kpi-label">营销总投入</div>
+                            <div class="kpi-value">¥586万</div>
+                            <div class="kpi-trend up">
+                                <i class="ri-arrow-up-line"></i> 35.2%
+                            </div>
+                        </div>
+                    </div>
+                    <div class="kpi-card green">
+                        <div class="kpi-icon">
+                            <i class="ri-rocket-line"></i>
+                        </div>
+                        <div class="kpi-info">
+                            <div class="kpi-label">ROI</div>
+                            <div class="kpi-value">1:5.8</div>
+                            <div class="kpi-trend up">
+                                <i class="ri-arrow-up-line"></i> 0.6
+                            </div>
+                        </div>
+                    </div>
+                    <div class="kpi-card red">
+                        <div class="kpi-icon">
+                            <i class="ri-gift-line"></i>
+                        </div>
+                        <div class="kpi-info">
+                            <div class="kpi-label">发券量</div>
+                            <div class="kpi-value">1568万张</div>
+                            <div class="kpi-trend up">
+                                <i class="ri-arrow-up-line"></i> 68.5%
+                            </div>
+                        </div>
+                    </div>
+                    <div class="kpi-card indigo">
+                        <div class="kpi-icon">
+                            <i class="ti ti-receipt-refund"></i>
+                            <i class="ri-checkbox-circle-line"></i>
+                        </div>
+                        <div class="kpi-info">
+                            <div class="kpi-label">用券核销率</div>
+                            <div class="kpi-value">22.8%</div>
+                            <div class="kpi-trend up">
+                                <i class="ri-arrow-up-line"></i> 3.5pp
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chart-section">
+                    <div class="section-header">
+                        <h3>营销活动效果对比</h3>
+                        <span class="section-sub">投入产出分析</span>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="marketingChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-section">
+                    <div class="section-header">
+                        <h3>直播带货数据</h3>
+                        <span class="section-sub">重点场次</span>
+                    </div>
+                    <div class="live-cards">
+                        <div class="live-card on-air">
+                            <div class="live-badge">直播中</div>
+                            <div class="live-title">XX主播超级品牌日</div>
+                            <div class="live-stats">
+                                <div class="live-stat">
+                                    <span class="label">在线人数</span>
+                                    <span class="value">15.8万</span>
+                                </div>
+                                <div class="live-stat">
+                                    <span class="label">GMV</span>
+                                    <span class="value">¥2680万</span>
+                                </div>
+                                <div class="live-stat">
+                                    <span class="label">转化率</span>
+                                    <span class="value">15.2%</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="live-card">
+                            <div class="live-badge ended">已结束</div>
+                            <div class="live-title">品类日专场直播</div>
+                            <div class="live-stats">
+                                <div class="live-stat">
+                                    <span class="label">峰值在线</span>
+                                    <span class="value">8.6万</span>
+                                </div>
+                                <div class="live-stat">
+                                    <span class="label">GMV</span>
+                                    <span class="value">¥1580万</span>
+                                </div>
+                                <div class="live-stat">
+                                    <span class="label">转化率</span>
+                                    <span class="value">12.8%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="data-table-section">
+                    <div class="section-header">
+                        <h3>活动效果TOP5</h3>
+                        <span class="more-link">查看全部</span>
+                    </div>
+                    <div class="mini-table">
+                        <div class="table-row header">
+                            <span>活动名称</span>
+                            <span>GMV</span>
+                            <span>ROI</span>
+                        </div>
+                        <div class="table-row">
+                            <span class="text-ellipsis">618开门红大促</span>
+                            <span>¥3,250万</span>
+                            <span class="highlight">1:8.5</span>
+                        </div>
+                        <div class="table-row">
+                            <span class="text-ellipsis">超级品牌日</span>
+                            <span>¥1,860万</span>
+                            <span class="highlight">1:6.8</span>
+                        </div>
+                        <div class="table-row">
+                            <span class="text-ellipsis">会员专属日</span>
+                            <span>¥985万</span>
+                            <span class="highlight">1:7.2</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content" id="user">
+                <div class="kpi-grid">
+                    <div class="kpi-card violet">
+                        <div class="kpi-icon">
+                            <i class="ri-user-add-line"></i>
+                        </div>
+                        <div class="kpi-info">
+                            <div class="kpi-label">新增用户</div>
+                            <div class="kpi-value">89.6万</div>
+                            <div class="kpi-trend up">
+                                <i class="ri-arrow-up-line"></i> 32.8%
+                            </div>
+                        </div>
+                    </div>
+                    <div class="kpi-card teal">
+                        <div class="kpi-icon">
+                            <i class="ri-vip-crown-line"></i>
+                        </div>
+                        <div class="kpi-info">
+                            <div class="kpi-label">会员用户</div>
+                            <div class="kpi-value">125.8万</div>
+                            <div class="kpi-trend up">
+                                <i class="ri-arrow-up-line"></i> 42.1%
+                            </div>
+                        </div>
+                    </div>
+                    <div class="kpi-card amber">
+                        <div class="kpi-icon">
+                            <i class="ri-repeat-2-line"></i>
+                        </div>
+                        <div class="kpi-info">
+                            <div class="kpi-label">复购率</div>
+                            <div class="kpi-value">45.6%</div>
+                            <div class="kpi-trend up">
+                                <i class="ri-arrow-up-line"></i> 5.8pp
+                            </div>
+                        </div>
+                    </div>
+                    <div class="kpi-card emerald">
+                        <div class="kpi-icon">
+                            <i class="ri-shake-hands-line"></i>
+                        </div>
+                        <div class="kpi-info">
+                            <div class="kpi-label">NPS</div>
+                            <div class="kpi-value">68.5分</div>
+                            <div class="kpi-trend up">
+                                <i class="ri-arrow-up-line"></i> 3.2分
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chart-section">
+                    <div class="section-header">
+                        <h3>用户分层画像</h3>
+                        <span class="section-sub">RFM分群</span>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="userRfmChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-section">
+                    <div class="section-header">
+                        <h3>用户地域分布TOP5</h3>
+                        <span class="section-sub">按GMV贡献</span>
+                    </div>
+                    <div class="region-bars">
+                        <div class="region-bar">
+                            <div class="region-label">广东省</div>
+                            <div class="region-progress">
+                                <div class="region-fill" style="width: 100%"></div>
+                                <span>18.5%</span>
+                            </div>
+                        </div>
+                        <div class="region-bar">
+                            <div class="region-label">浙江省</div>
+                            <div class="region-progress">
+                                <div class="region-fill" style="width: 82%"></div>
+                                <span>15.2%</span>
+                            </div>
+                        </div>
+                        <div class="region-bar">
+                            <div class="region-label">江苏省</div>
+                            <div class="region-progress">
+                                <div class="region-fill" style="width: 75%"></div>
+                                <span>13.8%</span>
+                            </div>
+                        </div>
+                        <div class="region-bar">
+                            <div class="region-label">上海市</div>
+                            <div class="region-progress">
+                                <div class="region-fill" style="width: 65%"></div>
+                                <span>12.1%</span>
+                            </div>
+                        </div>
+                        <div class="region-bar">
+                            <div class="region-label">北京市</div>
+                            <div class="region-progress">
+                                <div class="region-fill" style="width: 58%"></div>
+                                <span>10.7%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chart-section">
+                    <div class="section-header">
+                        <h3>新老用户贡献</h3>
+                        <span class="section-sub">占比对比</span>
+                    </div>
+                    <div class="chart-container half-height">
+                        <canvas id="userNewOldChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="data-table-section">
+                    <div class="section-header">
+                        <h3>会员等级分布</h3>
+                        <span class="more-link">查看全部</span>
+                    </div>
+                    <div class="member-dist">
+                        <div class="member-item">
+                            <div class="member-icon diamond">
+                                <i class="ri-diamond-line"></i>
+                            </div>
+                            <div class="member-info">
+                                <div class="member-name">钻石会员</div>
+                                <div class="member-count">8.5万人</div>
+                            </div>
+                            <div class="member-percent">3.2%</div>
+                        </div>
+                        <div class="member-item">
+                            <div class="member-icon gold">
+                                <i class="ri-medal-line"></i>
+                            </div>
+                            <div class="member-info">
+                                <div class="member-name">黄金会员</div>
+                                <div class="member-count">35.8万人</div>
+                            </div>
+                            <div class="member-percent">13.5%</div>
+                        </div>
+                        <div class="member-item">
+                            <div class="member-icon silver">
+                                <i class="ri-shield-star-line"></i>
+                            </div>
+                            <div class="member-info">
+                                <div class="member-name">白银会员</div>
+                                <div class="member-count">81.5万人</div>
+                            </div>
+                            <div class="member-percent">30.8%</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="update-time">
+            <i class="ri-time-line"></i>
+            <span>数据更新时间: 2026-04-15 14:30:00</span>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
