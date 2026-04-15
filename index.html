@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>电商管理驾驶舱</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+</head>
+<body>
+    <div class="app">
+        <!-- 顶部导航 -->
+        <header class="header">
+            <div class="header-left">
+                <div class="logo">📊</div>
+                <h1>电商管理驾驶舱</h1>
+            </div>
+            <div class="header-right">
+                <div class="time-selector">
+                    <select id="timeRange">
+                        <option value="today">今日</option>
+                        <option value="week" selected>本周</option>
+                        <option value="month">本月</option>
+                        <option value="quarter">本季度</option>
+                    </select>
+                </div>
+                <div class="user-avatar">CXO</div>
+            </div>
+        </header>
+
+        <!-- 核心指标概览 -->
+        <section class="kpi-section">
+            <div class="kpi-card primary">
+                <div class="kpi-label">GMV (万元)</div>
+                <div class="kpi-value">2,847.6</div>
+                <div class="kpi-trend up">
+                    <span class="trend-icon">↑</span>
+                    <span class="trend-value">+12.5%</span>
+                    <span class="trend-label">环比</span>
+                </div>
+            </div>
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-label">订单数</div>
+                    <div class="kpi-value">15,234</div>
+                    <div class="kpi-trend up">
+                        <span class="trend-icon">↑</span>
+                        <span class="trend-value">+8.3%</span>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">客单价</div>
+                    <div class="kpi-value">¥186.9</div>
+                    <div class="kpi-trend up">
+                        <span class="trend-icon">↑</span>
+                        <span class="trend-value">+3.8%</span>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">转化率</div>
+                    <div class="kpi-value">4.26%</div>
+                    <div class="kpi-trend down">
+                        <span class="trend-icon">↓</span>
+                        <span class="trend-value">-0.5%</span>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">退货率</div>
+                    <div class="kpi-value">2.1%</div>
+                    <div class="kpi-trend up good">
+                        <span class="trend-icon">↓</span>
+                        <span class="trend-value">-0.3%</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 实时数据 -->
+        <section class="realtime-section">
+            <div class="section-header">
+                <h2>实时数据监控</h2>
+                <span class="live-badge">● 实时</span>
+            </div>
+            <div class="realtime-grid">
+                <div class="realtime-item">
+                    <div class="realtime-icon">👥</div>
+                    <div class="realtime-info">
+                        <div class="realtime-label">在线访客</div>
+                        <div class="realtime-value" id="onlineVisitors">3,847</div>
+                    </div>
+                </div>
+                <div class="realtime-item">
+                    <div class="realtime-icon">🛒</div>
+                    <div class="realtime-info">
+                        <div class="realtime-label">加购人数</div>
+                        <div class="realtime-value" id="cartUsers">1,256</div>
+                    </div>
+                </div>
+                <div class="realtime-item">
+                    <div class="realtime-icon">💳</div>
+                    <div class="realtime-info">
+                        <div class="realtime-label">下单人数</div>
+                        <div class="realtime-value" id="orderUsers">486</div>
+                    </div>
+                </div>
+                <div class="realtime-item">
+                    <div class="realtime-icon">💰</div>
+                    <div class="realtime-info">
+                        <div class="realtime-label">今日成交额</div>
+                        <div class="realtime-value" id="todayGMV">89.6万</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 流量转化漏斗 -->
+        <section class="chart-section">
+            <div class="section-header">
+                <h2>流量转化漏斗</h2>
+                <button class="view-more">查看详情</button>
+            </div>
+            <div class="funnel-container">
+                <div class="funnel-chart" id="funnelChart"></div>
+                <div class="funnel-stats">
+                    <div class="funnel-stat">
+                        <span class="stat-name">访问→浏览</span>
+                        <span class="stat-rate">68.5%</span>
+                    </div>
+                    <div class="funnel-stat">
+                        <span class="stat-name">浏览→加购</span>
+                        <span class="stat-rate">32.6%</span>
+                    </div>
+                    <div class="funnel-stat">
+                        <span class="stat-name">加购→下单</span>
+                        <span class="stat-rate">38.7%</span>
+                    </div>
+                    <div class="funnel-stat">
+                        <span class="stat-name">下单→支付</span>
+                        <span class="stat-rate">92.3%</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- GMV趋势 -->
+        <section class="chart-section">
+            <div class="section-header">
+                <h2>GMV趋势分析</h2>
+                <div class="chart-tabs">
+                    <button class="tab-btn active" data-tab="gmv">GMV</button>
+                    <button class="tab-btn" data-tab="orders">订单</button>
+                </div>
+            </div>
+            <div class="chart-container" id="gmvChart"></div>
+        </section>
+
+        <!-- 品类销售占比 -->
+        <section class="chart-section">
+            <div class="section-header">
+                <h2>品类销售占比</h2>
+            </div>
+            <div class="category-container">
+                <div class="category-chart" id="categoryChart"></div>
+                <div class="category-list">
+                    <div class="category-item">
+                        <div class="category-color" style="background: #5470c6;"></div>
+                        <span class="category-name">数码电器</span>
+                        <span class="category-value">32.5%</span>
+                    </div>
+                    <div class="category-item">
+                        <div class="category-color" style="background: #91cc75;"></div>
+                        <span class="category-name">服装服饰</span>
+                        <span class="category-value">24.8%</span>
+                    </div>
+                    <div class="category-item">
+                        <div class="category-color" style="background: #fac858;"></div>
+                        <span class="category-name">美妆护肤</span>
+                        <span class="category-value">18.3%</span>
+                    </div>
+                    <div class="category-item">
+                        <div class="category-color" style="background: #ee6666;"></div>
+                        <span class="category-name">家居生活</span>
+                        <span class="category-value">15.2%</span>
+                    </div>
+                    <div class="category-item">
+                        <div class="category-color" style="background: #73c0de;"></div>
+                        <span class="category-name">食品饮料</span>
+                        <span class="category-value">9.2%</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 营销效果 -->
+        <section class="chart-section">
+            <div class="section-header">
+                <h2>营销活动效果</h2>
+                <button class="view-more">全部活动</button>
+            </div>
+            <div class="marketing-list">
+                <div class="marketing-card">
+                    <div class="marketing-header">
+                        <span class="marketing-tag hot">进行中</span>
+                        <span class="marketing-name">618年中大促</span>
+                    </div>
+                    <div class="marketing-stats">
+                        <div class="marketing-stat">
+                            <div class="stat-value">856.3万</div>
+                            <div class="stat-label">活动GMV</div>
+                        </div>
+                        <div class="marketing-stat">
+                            <div class="stat-value">12.5万</div>
+                            <div class="stat-label">参与人数</div>
+                        </div>
+                        <div class="marketing-stat">
+                            <div class="stat-value">4.8%</div>
+                            <div class="stat-label">转化率</div>
+                        </div>
+                    </div>
+                    <div class="marketing-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 78%;"></div>
+                        </div>
+                        <span class="progress-text">目标完成 78%</span>
+                    </div>
+                </div>
+                <div class="marketing-card">
+                    <div class="marketing-header">
+                        <span class="marketing-tag">已结束</span>
+                        <span class="marketing-name">母亲节特惠</span>
+                    </div>
+                    <div class="marketing-stats">
+                        <div class="marketing-stat">
+                            <div class="stat-value">423.8万</div>
+                            <div class="stat-label">活动GMV</div>
+                        </div>
+                        <div class="marketing-stat">
+                            <div class="stat-value">8.2万</div>
+                            <div class="stat-label">参与人数</div>
+                        </div>
+                        <div class="marketing-stat">
+                            <div class="stat-value">5.2%</div>
+                            <div class="stat-label">转化率</div>
+                        </div>
+                    </div>
+                    <div class="marketing-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill complete" style="width: 100%;"></div>
+                        </div>
+                        <span class="progress-text">目标完成 105%</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 用户分析 -->
+        <section class="chart-section">
+            <div class="section-header">
+                <h2>用户分析</h2>
+            </div>
+            <div class="user-analysis">
+                <div class="user-tabs">
+                    <button class="user-tab active" data-tab="new">新增用户</button>
+                    <button class="user-tab" data-tab="active">活跃用户</button>
+                    <button class="user-tab" data-tab="retention">留存率</button>
+                </div>
+                <div class="user-chart-container">
+                    <div class="user-chart" id="userChart"></div>
+                </div>
+                <div class="user-metrics">
+                    <div class="user-metric">
+                        <div class="metric-icon">🆕</div>
+                        <div class="metric-info">
+                            <div class="metric-value">12,456</div>
+                            <div class="metric-label">本周新增</div>
+                        </div>
+                        <div class="metric-trend up">+15.3%</div>
+                    </div>
+                    <div class="user-metric">
+                        <div class="metric-icon">🔄</div>
+                        <div class="metric-info">
+                            <div class="metric-value">45,832</div>
+                            <div class="metric-label">活跃用户</div>
+                        </div>
+                        <div class="metric-trend up">+8.7%</div>
+                    </div>
+                    <div class="user-metric">
+                        <div class="metric-icon">📈</div>
+                        <div class="metric-info">
+                            <div class="metric-value">42.6%</div>
+                            <div class="metric-label">7日留存</div>
+                        </div>
+                        <div class="metric-trend up">+2.1%</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 渠道分析 -->
+        <section class="chart-section">
+            <div class="section-header">
+                <h2>渠道来源分析</h2>
+            </div>
+            <div class="channel-chart" id="channelChart"></div>
+            <div class="channel-list">
+                <div class="channel-item">
+                    <div class="channel-info">
+                        <div class="channel-icon">🔍</div>
+                        <div class="channel-name">搜索推广</div>
+                    </div>
+                    <div class="channel-data">
+                        <div class="channel-bar">
+                            <div class="channel-fill" style="width: 35%;"></div>
+                        </div>
+                        <span class="channel-value">35%</span>
+                    </div>
+                </div>
+                <div class="channel-item">
+                    <div class="channel-info">
+                        <div class="channel-icon">📱</div>
+                        <div class="channel-name">社交媒体</div>
+                    </div>
+                    <div class="channel-data">
+                        <div class="channel-bar">
+                            <div class="channel-fill" style="width: 28%;"></div>
+                        </div>
+                        <span class="channel-value">28%</span>
+                    </div>
+                </div>
+                <div class="channel-item">
+                    <div class="channel-info">
+                        <div class="channel-icon">🔗</div>
+                        <div class="channel-name">直接访问</div>
+                    </div>
+                    <div class="channel-data">
+                        <div class="channel-bar">
+                            <div class="channel-fill" style="width: 22%;"></div>
+                        </div>
+                        <span class="channel-value">22%</span>
+                    </div>
+                </div>
+                <div class="channel-item">
+                    <div class="channel-info">
+                        <div class="channel-icon">📧</div>
+                        <div class="channel-name">邮件营销</div>
+                    </div>
+                    <div class="channel-data">
+                        <div class="channel-bar">
+                            <div class="channel-fill" style="width: 15%;"></div>
+                        </div>
+                        <span class="channel-value">15%</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 排行榜 -->
+        <section class="chart-section">
+            <div class="section-header">
+                <h2>热销商品TOP5</h2>
+            </div>
+            <div class="ranking-list">
+                <div class="ranking-item top3">
+                    <div class="rank-number">1</div>
+                    <div class="rank-info">
+                        <div class="rank-name">iPhone 15 Pro Max</div>
+                        <div class="rank-category">数码电器</div>
+                    </div>
+                    <div class="rank-sales">
+                        <div class="sales-value">¥286.5万</div>
+                        <div class="sales-count">1,523件</div>
+                    </div>
+                </div>
+                <div class="ranking-item top3">
+                    <div class="rank-number">2</div>
+                    <div class="rank-info">
+                        <div class="rank-name">SK-II神仙水套装</div>
+                        <div class="rank-category">美妆护肤</div>
+                    </div>
+                    <div class="rank-sales">
+                        <div class="sales-value">¥168.2万</div>
+                        <div class="sales-count">2,847件</div>
+                    </div>
+                </div>
+                <div class="ranking-item top3">
+                    <div class="rank-number">3</div>
+                    <div class="rank-info">
+                        <div class="rank-name">戴森吹风机HD15</div>
+                        <div class="rank-category">家居生活</div>
+                    </div>
+                    <div class="rank-sales">
+                        <div class="sales-value">¥142.8万</div>
+                        <div class="sales-count">892件</div>
+                    </div>
+                </div>
+                <div class="ranking-item">
+                    <div class="rank-number">4</div>
+                    <div class="rank-info">
+                        <div class="rank-name">Nike Air Jordan 1</div>
+                        <div class="rank-category">服装服饰</div>
+                    </div>
+                    <div class="rank-sales">
+                        <div class="sales-value">¥98.6万</div>
+                        <div class="sales-count">1,256件</div>
+                    </div>
+                </div>
+                <div class="ranking-item">
+                    <div class="rank-number">5</div>
+                    <div class="rank-info">
+                        <div class="rank-name">三只松鼠坚果礼盒</div>
+                        <div class="rank-category">食品饮料</div>
+                    </div>
+                    <div class="rank-sales">
+                        <div class="sales-value">¥76.3万</div>
+                        <div class="sales-count">3,421件</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 预警提醒 -->
+        <section class="alert-section">
+            <div class="section-header">
+                <h2>智能预警</h2>
+            </div>
+            <div class="alert-list">
+                <div class="alert-item warning">
+                    <div class="alert-icon">⚠️</div>
+                    <div class="alert-content">
+                        <div class="alert-title">库存预警</div>
+                        <div class="alert-desc">iPhone 15 Pro Max 库存不足，仅剩 86 件</div>
+                        <div class="alert-time">10分钟前</div>
+                    </div>
+                </div>
+                <div class="alert-item info">
+                    <div class="alert-icon">📊</div>
+                    <div class="alert-content">
+                        <div class="alert-title">流量异常</div>
+                        <div class="alert-desc">搜索渠道流量较昨日下降 15%，建议关注</div>
+                        <div class="alert-time">30分钟前</div>
+                    </div>
+                </div>
+                <div class="alert-item success">
+                    <div class="alert-icon">🎉</div>
+                    <div class="alert-content">
+                        <div class="alert-title">目标达成</div>
+                        <div class="alert-desc">本周GMV目标已达成 102%，超额完成！</div>
+                        <div class="alert-time">2小时前</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 底部导航 -->
+        <nav class="bottom-nav">
+            <a href="#" class="nav-item active">
+                <span class="nav-icon">📊</span>
+                <span class="nav-label">概览</span>
+            </a>
+            <a href="#" class="nav-item">
+                <span class="nav-icon">📈</span>
+                <span class="nav-label">分析</span>
+            </a>
+            <a href="#" class="nav-item">
+                <span class="nav-icon">🎯</span>
+                <span class="nav-label">营销</span>
+            </a>
+            <a href="#" class="nav-item">
+                <span class="nav-icon">👤</span>
+                <span class="nav-label">我的</span>
+            </a>
+        </nav>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
